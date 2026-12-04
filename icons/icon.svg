@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1e3a5c" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0e1419" stop-opacity="0"/>
+    </radialGradient>
+    <polygon id="star" points="0,-7 2.06,-2.16 7.45,-2.16 3.11,0.93 4.65,5.95 0,2.8 -4.65,5.95 -3.11,0.93 -7.45,-2.16 -2.06,-2.16" fill="#d4af37"/>
+  </defs>
+  <!-- Dark navy background with rounded corners -->
+  <rect width="100" height="100" rx="22" fill="#0e1419"/>
+  <!-- Subtle blue glow -->
+  <circle cx="50" cy="50" r="44" fill="url(#glow)"/>
+  <!-- 8 gold stars around the ball (UCL starball pattern) -->
+  <g>
+    <use href="#star" transform="translate(50 9)"/>
+    <use href="#star" transform="translate(75.4 24.6) rotate(45)"/>
+    <use href="#star" transform="translate(91 50) rotate(90)"/>
+    <use href="#star" transform="translate(75.4 75.4) rotate(135)"/>
+    <use href="#star" transform="translate(50 91) rotate(180)"/>
+    <use href="#star" transform="translate(24.6 75.4) rotate(225)"/>
+    <use href="#star" transform="translate(9 50) rotate(270)"/>
+    <use href="#star" transform="translate(24.6 24.6) rotate(315)"/>
+  </g>
+  <!-- Football (white circle with dark outline) -->
+  <circle cx="50" cy="50" r="24" fill="#ffffff" stroke="#0a0a0a" stroke-width="0.8"/>
+  <!-- Classic black pentagons on the ball -->
+  <g fill="#0a0a0a">
+    <!-- Central pentagon -->
+    <polygon points="50,43 57,48.2 54.3,56 45.7,56 43,48.2"/>
+    <!-- Top partial pentagon -->
+    <polygon points="50,30 56.5,35 53.5,39 46.5,39 43.5,35"/>
+    <!-- Bottom partial pentagon -->
+    <polygon points="50,70 56.5,65 53.5,61 46.5,61 43.5,65"/>
+    <!-- Left partial pentagon -->
+    <polygon points="33,46 38.5,41.5 41,48 37,52.5 32,50"/>
+    <!-- Right partial pentagon -->
+    <polygon points="67,46 61.5,41.5 59,48 63,52.5 68,50"/>
+  </g>
+  <!-- Seam lines connecting pentagons -->
+  <g stroke="#0a0a0a" stroke-width="0.7" fill="none" opacity="0.75">
+    <line x1="50" y1="30" x2="50" y2="43"/>
+    <line x1="56.5" y1="35" x2="57" y2="48.2"/>
+    <line x1="43.5" y1="35" x2="43" y2="48.2"/>
+    <line x1="33" y1="46" x2="45.7" y2="56"/>
+    <line x1="67" y1="46" x2="54.3" y2="56"/>
+    <line x1="50" y1="70" x2="45.7" y2="56"/>
+    <line x1="50" y1="70" x2="54.3" y2="56"/>
+    <line x1="37" y1="52.5" x2="43" y2="48.2"/>
+    <line x1="63" y1="52.5" x2="57" y2="48.2"/>
+  </g>
+</svg>

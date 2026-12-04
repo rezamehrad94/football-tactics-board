@@ -1,74 +1,66 @@
-# ⚽ Football Tactics Board
+# Tactic Board ⚽
 
-A minimal, bilingual (English / فارسی) football tactics board with national teams, modern kits, and formations updated to **December 3, 2026**.
+A football tactics board that runs in the browser and works **online and offline** (installable PWA).
 
-## Features
+- Clubs and national teams, each with three modes: **Starting XI**, **Possession & Attack**, **Defending**
+- 20 formations, drag players anywhere, run arrows, captain, kit-colour pitch
+- **Match** view: two teams on one pitch (home on top), vertical or horizontal
+- Copy / paste whole teams, up to 30 players per team
+- Export a lineup image, share a lineup as text
 
-- **Bilingual UI** — instant toggle between English and Persian (with full RTL support)
-- **Modern kits** — Home / Away / Third kits for every team, with patterns (stripes, sash, halves, checker, gradient)
-- **Proper field dimensions** — uses FIFA standard ratio `105 m × 68 m` for both vertical and horizontal orientations (no distortion)
-- **Updated rosters** — projected 2026 World Cup squads for 12 top national teams
-- **7 modern formations** — 4-3-3, 4-2-3-1, 4-4-2, 3-5-2, 3-4-3, 5-3-2, 4-1-2-1-2 (diamond)
-- **Dark / light theme** toggle
-- **No backend, no tracking** — everything runs in the browser; settings persist via localStorage
+Everything is a single `index.html` (no build step, no dependencies).
+
+## Put it on GitHub Pages
+
+1. Create a new repository on GitHub (for example `tactic-board`).
+2. Upload **all files in this folder**: `index.html`, `manifest.webmanifest`, `sw.js`, `.nojekyll`, `icons/`.
+   - Or with git:
+     ```bash
+     git init
+     git add .
+     git commit -m "Tactic Board"
+     git branch -M main
+     git remote add origin https://github.com/<you>/tactic-board.git
+     git push -u origin main
+     ```
+3. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
+4. After a minute the app is live at `https://<you>.github.io/tactic-board/`.
+
+## Install it and use it offline
+
+- **iPhone (Safari):** open the link → Share → *Add to Home Screen*.
+- **Android (Chrome):** open the link → menu → *Install app*.
+- Open it once while online. After that it works with no connection.
+
+## Updating
+
+After you change `index.html`, edit the first lines of `sw.js` and bump the version (`v1` → `v2`), then commit.
+Online users get the new version on their next visit (the old one is shown once, then it refreshes in the background).
+
+## Your data
+
+Teams, lineups and settings are stored in the browser (`localStorage`) on each device. They are not synced between devices and are lost if the browser data is cleared.
+Use **Copy team** → paste it somewhere (a note, a chat) to back a team up, and **Paste team** to restore it.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole app |
+| `manifest.webmanifest` | Install metadata (name, icons, colours) |
+| `sw.js` | Offline cache |
+| `icons/icon.svg` | App icon (Champions League star-ball style on dark background) |
+
+## Icon
+
+The app icon is a combination of a classic football (white with black pentagons) surrounded by eight gold stars — an homage to the UEFA Champions League "starball" — on a dark navy background.
 
 ## Teams included
 
-| Code | Team | Federation |
-|------|------|------------|
-| ARG | Argentina 🇦🇷 | CONMEBOL |
-| BRA | Brazil 🇧🇷 | CONMEBOL |
-| FRA | France 🇫🇷 | UEFA |
-| ENG | England 🏴 | UEFA |
-| ESP | Spain 🇪🇸 | UEFA |
-| GER | Germany 🇩🇪 | UEFA |
-| POR | Portugal 🇵🇹 | UEFA |
-| ITA | Italy 🇮🇹 | UEFA |
-| NED | Netherlands 🇳🇱 | UEFA |
-| CRO | Croatia 🇭🇷 | UEFA |
-| BEL | Belgium 🇧🇪 | UEFA |
-| IRN | Iran 🇮🇷 | AFC |
+**Clubs:** Manchester United, Manchester City, Chelsea, Arsenal, Liverpool, Tottenham, Bayern Munich, Borussia Dortmund, AC Milan, Inter, Juventus, Napoli, Roma, Como, Real Madrid, Barcelona, Atlético Madrid, Paris Saint-Germain, Aston Villa, RB Leipzig.
 
-## File structure
+**National teams:** England, Spain, Portugal, Brazil, Germany, Italy, Netherlands, France, Argentina.
 
-```
-football-tactics-board/
-├── index.html       # markup + i18n hooks
-├── styles.css       # minimal dark/light theme + FIFA-ratio pitch
-├── data.js          # teams, players (bilingual), kits, formations
-├── app.js           # rendering, kit SVG generator, language/theme toggle
-├── icon.svg         # custom tactics-board favicon
-└── README.md
-```
+**Special:** Manchester United 1999 (treble winners), Manchester United 2008 (European champions), Japan – Captain Tsubasa.
 
-## Run locally
-
-Just open `index.html` in any modern browser. No build step, no dependencies.
-
-Or serve it:
-
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000
-```
-
-## Deploy to GitHub Pages
-
-1. Push these files to a GitHub repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select branch `main` and folder `/root`.
-4. Save. The app will be live at `https://<your-username>.github.io/<repo-name>/`.
-
-## Notes
-
-- Rosters reflect best-known projected squads for the 2026 World Cup cycle. Some veteran players may have retired by the actual tournament; update `data.js` if needed.
-- Kit colors and patterns are stylized approximations of the 2024-26 kits, not pixel-perfect replicas.
-- All player names appear in both English and Persian.
-
-## License
-
-MIT — free to use, modify, and distribute.
-
----
-
-Updated: December 3, 2026
+Rosters reflect squads as of late November 2026.
