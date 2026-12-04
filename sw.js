@@ -1,6 +1,6 @@
 /* Tactic Board service worker: offline-first with background refresh.
    Bump VERSION whenever you change index.html so users get the update. */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = 'tactic-board-' + VERSION;
 const ASSETS = [
   './', './index.html', './styles.css', './app1.js', './app2.js', './manifest.webmanifest', './icons/icon.svg'
