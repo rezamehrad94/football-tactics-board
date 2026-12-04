@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head>
+<meta charset="utf-8">
+<title>تخته تاکتیک فوتبال · Football Tactics Board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1419">
+<meta name="description" content="تخته تاکتیک فوتبال - تیم‌های ملی، کیت‌های مدرن، ترکیب‌های آپدیت ۲۰۲۶ - Bilingual football tactics board with national teams, modern kits and 2026 formations.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-icon">⚽</span>
+    <h1 data-i18n="appTitle">تخته تاکتیک</h1>
+  </div>
+  <div class="header-controls">
+    <button id="langToggle" class="pill ghost" title="Language / زبان">
+      <span data-lang-show="fa">EN</span>
+      <span data-lang-show="en">فا</span>
+    </button>
+    <button id="themeToggle" class="pill ghost" title="Theme / پوسته">
+      <span class="theme-dark">☀</span>
+      <span class="theme-light">☾</span>
+    </button>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- Team Selector -->
+  <section class="panel team-panel">
+    <div class="team-select-row">
+      <label class="field-label">
+        <small data-i18n="teamLabel">تیم / Team</small>
+        <select id="teamSelect" class="select"></select>
+      </label>
+      <div class="kit-selector" id="kitSelector">
+        <small data-i18n="kitLabel">کیت / Kit</small>
+        <div class="kit-buttons">
+          <button data-kit="home" class="kit-btn on"><span class="kit-swatch" id="kitHome"></span><span data-i18n="home">خانه</span></button>
+          <button data-kit="away" class="kit-btn"><span class="kit-swatch" id="kitAway"></span><span data-i18n="away">میهمان</span></button>
+          <button data-kit="third" class="kit-btn"><span class="kit-swatch" id="kitThird"></span><span data-i18n="third">سوم</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coach + Formation -->
+  <section class="panel meta-panel">
+    <div class="meta-row">
+      <div class="coach-info">
+        <small data-i18n="coachLabel">سرمربی / Coach</small>
+        <span id="coachName" class="coach-name">—</span>
+      </div>
+      <div class="formation-info">
+        <small data-i18n="formationLabel">آرایش / Formation</small>
+        <div class="fm-buttons" id="formationButtons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Field -->
+  <section class="panel field-panel">
+    <div class="field-toolbar">
+      <button id="orientationToggle" class="pill ghost">
+        <span data-i18n="vertical">عمودی</span>
+        <span data-i18n="horizontal" hidden>افقی</span>
+      </button>
+      <span class="field-meta" id="fieldMeta"></span>
+    </div>
+    <div class="pitch-wrap">
+      <div class="pitch" id="pitch" data-orientation="vertical"></div>
+    </div>
+  </section>
+
+  <!-- Bench -->
+  <section class="panel bench-panel">
+    <h3 data-i18n="benchTitle">یاران جایگزین · Substitutes</h3>
+    <div class="bench-grid" id="benchGrid"></div>
+  </section>
+
+  <!-- Tactics notes -->
+  <section class="panel notes-panel">
+    <h3 data-i18n="notesTitle">یادداشت تاکتیکی · Tactical Notes</h3>
+    <div id="tacticsNotes" class="tactics-notes"></div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <small data-i18n="footerNote">آپدیت تا ۳ دسامبر ۲۰۲۶ · Updated to Dec 3, 2026</small>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
