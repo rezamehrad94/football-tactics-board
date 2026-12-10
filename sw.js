@@ -1,9 +1,9 @@
 /* Tactic Board service worker: offline-first with background refresh.
    Bump VERSION whenever you change index.html so users get the update. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'tactic-board-' + VERSION;
 const ASSETS = [
-  './', './index.html', './styles.css', './app1.js', './app2.js', './manifest.webmanifest', './icons/icon.svg'
+  './', './index.html', './styles.css', './app1.js', './app2.js', './app3.js', './manifest.webmanifest', './icons/icon.svg'
 ];
 
 self.addEventListener('install', e => {
