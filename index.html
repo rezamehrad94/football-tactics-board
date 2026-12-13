@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Tactic Board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tactic Board">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e1a14">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="icons/icon.svg" sizes="32x32" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<script>try{var tbt=localStorage.getItem('tbTheme');if(tbt==='dark'||tbt==='light')document.documentElement.dataset.theme=tbt}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="hdr"><nav id="nv"><button data-v="t" class="on">⚽ Squads</button><button data-v="m">🏟 Match</button></nav><div id="tb-tools"><button id="bFiles">📁 Files</button><button id="bPitch">🎨 Pitch</button><button id="bKits">👕 Kits</button><button id="bMode">🌓 Theme</button></div></div><main id="mt">
+  <div class="kseg" id="kseg"><button data-k="club" class="on">⚽ Clubs</button><button data-k="nat">🌍 National teams</button></div>
+  <div class="teams"><select id="tsel" aria-label="Team"></select><button id="tnew">+ New</button><button id="tdel">Delete</button><button id="tsv" class="pr">Save</button></div><div class="teams t2"><button id="tcp">📋 Copy team</button><button id="tps">📥 Paste team</button></div><div class="hint" id="sv" style="margin:0 2px 8px"></div>
+  <div class="top">
+    <label><small>Head coach</small><input id="coach" placeholder="Coach name" autocomplete="off"></label>
+    <label><small>Team</small><input id="team" placeholder="Team name" autocomplete="off"></label>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="fm" id="fm"></div>
+  <div class="mtl"><label>Kit size <input type="range" id="ssz" min="1" max="5" step="0.5" value="4"></label><button id="bPlay" aria-pressed="false">▶ Play</button><button id="so">↔ Horizontal</button></div><div class="mpw"><div class="pitch" id="pitch"></div></div>
+  <div class="hint" id="hint">Tap a player to select, then tap another player or a sub to swap. Drag a player to place them anywhere.</div>
+  <div class="card" id="edcard" hidden>
+    <h3 id="edt">Edit player</h3><div class="hint" style="margin:0 0 6px">Name and number apply in all three modes. Position is separate per mode.</div>
+    <div class="ed"><input id="edn" placeholder="Player name" autocomplete="off"><input id="edu" class="n" inputmode="numeric" placeholder="No." autocomplete="off"><select id="edg"><option value="G">GK</option><option value="D">DEF</option><option value="M">MID</option><option value="A">FWD</option></select></div>
+    <div class="act"><button id="ecp">☆ Make captain</button><button id="ea" hidden>Draw run arrow</button><button id="eac" hidden>Clear arrow</button><button id="edx" hidden>Remove sub</button><button id="edc">Done</button></div>
+  </div>
+  <div class="card"><h3>Substitutes</h3><div class="bench" id="bench"></div></div>
+  <div class="card"><h3 id="nt">Tactical notes</h3><textarea id="note" placeholder="e.g. Full-backs push high, the number 6 shields the back line…"></textarea></div>
+  <div class="act">
+    <button class="pr" id="share">Share lineup</button><button id="png">Save lineup image</button>
+    <button class="cp" id="cp">Copy this formation to all modes</button>
+    <button id="cm">Copy lineup from Starting XI</button>
+    <button id="rs">Clear this team</button>
+  </div>
+</main>
+<main id="mv" hidden>
+  <div class="mpick"><label><small>Home</small><select id="mh"></select></label><button id="msw" aria-label="Swap home and away">⇄</button><label><small>Away</small><select id="ma"></select></label></div>
+  <div class="sb" id="msb"></div>
+  <div class="tabs" id="mst"></div>
+  <div class="mtl"><label>Kit size <input type="range" id="msz" min="1" max="5" step="0.5" value="4"></label><button id="mo">↔ Horizontal</button><button id="mz">🔍 Zoom 1×</button></div><div class="mpw"><div class="pitch mp" id="mp"></div></div>
+  <div class="hint">Tap a player, then another player or a sub of the same team to swap. Drag anyone to place them anywhere. Changes stay inside this match and never touch your squads.</div>
+  <div class="card mfm"><div class="hint" id="mlh" style="margin-top:0"></div><div class="fm" id="mfh"></div><div class="hint" id="mla"></div><div class="fm" id="mfa"></div></div>
+  <div class="card"><h3 id="mth">Home subs</h3><div id="mbh"></div></div>
+  <div class="card"><h3 id="mta">Away subs</h3><div id="mba"></div></div>
+  <div class="act"><button class="pr" id="msv">Save match</button><button id="mrs">Reset from squads</button></div>
+  <div class="card"><h3>Saved matches</h3><div id="ml"></div></div>
+</main>
+<div id="ovl" hidden><div class="card" id="ovlc" style="width:100%;max-width:440px;margin:0"></div></div>
+<div id="sh" hidden><div class="card" style="width:100%;max-width:440px;margin:0"><h3>Lineup text</h3><textarea id="sht" readonly style="min-height:240px"></textarea><div class="act"><button class="pr" id="shc">Copy</button><button id="shs">Share</button><button id="shx">Close</button></div></div></div>
+<div id="im" hidden><div class="card" style="width:100%;max-width:440px;margin:0"><img id="imi" alt="Lineup" width="680" height="980" style="width:100%;height:auto;border-radius:10px"><div class="hint">Press and hold the image to save it, or tap Save image.</div><div class="act"><button class="pr" id="ims">Save image</button><button id="imx">Close</button></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="shclip"><path d="M20 4L8 10L1 22L10 27L14 21V52H46V21L50 27L59 22L52 10L40 4Q30 12 20 4Z"/></clipPath></defs></svg>
+<div class="toast" id="toast"></div>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}</script>
+</body>
+</html>
